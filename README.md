@@ -64,19 +64,19 @@ python scripts/fetch_release.py --spliced-fleurs   # language subspaces, probes,
 python examples/quickstart.py --model xeus         # or --model powsm
 ```
 
-```
-xeus, clip English__german__05: en | de
+The clip switches from English ("... they were earth, water, air and fire") to German. The script
+prints the full transcription of each half without and with WLE. Three of the English words, as
+PhoneticXeus writes them:
 
-en half
-  reference fɔɹɛlɪməntsðeɪwə˞ə˞θwɔtə˞ɛɹændfaɪə˞
-  plain     foɐ̯ʔɛləmɛntsdewaʔœfvatɐ̯ɛɾəntfaiɐ̯  (unshared recall 0.27)
-  WLE       fɔɹɛl̴əməntsðeɪwɜ˞ə˞θwɔtɜ˞ɛɹəndfaɪɹ  (unshared recall 0.91)
+| word | reference | without WLE | with WLE |
+|---|---|---|---|
+| they | ðeɪ | de | ðeɪ |
+| earth | ə˞θ | œf | ə˞θ |
+| water | wɔtə˞ | vatɐ̯ | wɔtɜ˞ |
 
-de half
-  reference dɛʁbəʃʁaɪbʊŋaɪnəsbəoːbaxtɐstsuːfɔlɡəfɛʁfiːlbɪʃkeːk
-  plain     deɐ̯bəʃʁaɪ̯bʊŋaɪ̯nəsbəʔobaxtɐ̯stsufɔlɡəfɛɐ̯filbɪʃkɛk  (unshared recall 1.00)
-  WLE       deɐ̯bəʃʁaɪ̯bʊŋaɪ̯nəsbəʔobaxtɐ̯stsufɔlɡəfɛɐ̯filbɪʃkak  (unshared recall 1.00)
-```
+With German in the same recording, the recognizer writes the English words with German sounds, such
+as [v] for [w]; WLE brings the English ones back. This is a single clip: see [Results](#results) for
+averages.
 
 On your own audio:
 
