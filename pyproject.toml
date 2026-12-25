@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "phonint"
+version = "1.0.0"
+description = "Phonological interference in multilingual speech models: measurement, probe, subspace and WLE."
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.10"
+
+[tool.setuptools.packages.find]
+include = ["phonint*"]
+
+[tool.ruff]
+line-length = 80
+indent-width = 4
+target-version = "py310"
+extend-exclude = ["tts/third_party"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N", "D", "B", "UP"]
+ignore = ["D102", "D103", "D105", "D107", "E402", "N806", "N803", "N802"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.isort]
+force-single-line = true
+force-sort-within-sections = true
+
+[tool.ruff.format]
+quote-style = "double"

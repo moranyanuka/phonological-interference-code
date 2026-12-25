@@ -1,0 +1,19 @@
+--extra-index-url https://download.pytorch.org/whl/cu124
+torch==2.6.0+cu124
+torchaudio==2.6.0+cu124
+espnet @ git+https://github.com/espnet/espnet@c55c74da44210033c9938fd0d641d019af53452a
+transformers==4.51.3
+huggingface_hub
+safetensors
+numpy==2.5.2
+scipy==1.18.1
+scikit-learn==1.9.0
+librosa
+soundfile
+pyyaml
+panphon==0.22.2
+matplotlib
+openai-whisper @ git+https://github.com/openai/whisper@86098128c0b4f24f0e2aa2994de830614b474227
+jiwer
+lingua-language-detector==2.2.0
+pytest

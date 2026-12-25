@@ -1,0 +1,42 @@
+# Forced aligners for cutting TTS generations at the language boundary
+# (tts/experiments/1_interference/02_align_switchlingua.py, 06_align_spliced.py).
+# The two aligners pin incompatible transformers versions, so each gets its own
+# Python 3.12 environment; both need a CUDA 12.x build of torch.
+#
+# align-qwen (Qwen3-ForcedAligner: SwitchLingua and the Korean-only Spliced
+# FLEURS inputs) installs the uncommented lines:
+#   uv venv --python 3.12 <envs>/align-qwen
+#   uv pip install --python <envs>/align-qwen/bin/python \
+#       --index-strategy unsafe-best-match \
+#       --extra-index-url https://download.pytorch.org/whl/cu128 \
+#       -r tts/requirements-align.txt -e .
+#
+# align-mms (ctc-forced-aligner: every other Spliced FLEURS input) installs the
+# commented block at the end, with the cu124 index:
+#   uv venv --python 3.12 <envs>/align-mms
+#   sed -n 's/^# mms: //p' tts/requirements-align.txt > /tmp/align-mms.txt
+#   uv pip install --python <envs>/align-mms/bin/python \
+#       --index-strategy unsafe-best-match \
+#       --extra-index-url https://download.pytorch.org/whl/cu124 \
+#       -r /tmp/align-mms.txt -e .
+
+# --- align-qwen ---
+qwen-asr==0.0.6
+transformers==4.57.6
+accelerate==1.12.0
+huggingface_hub==0.36.2
+torch==2.10.0+cu128
+torchaudio==2.11.0+cu128
+numpy==2.5.2
+soundfile==0.14.0
+
+# --- align-mms ---
+# mms: ctc-forced-aligner @ git+https://github.com/MahmoudAshraf97/ctc-forced-aligner@64293cc
+# mms: transformers==5.17.0
+# mms: huggingface_hub==1.31.0
+# mms: torch==2.6.0+cu124
+# mms: numpy==2.5.3
+# mms: soundfile==0.14.0
+# mms: uroman==1.3.1.1
+# mms: nltk==3.10.3
+# mms: Unidecode==1.4.0

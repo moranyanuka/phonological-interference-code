@@ -1,0 +1,132 @@
+{
+ "model": "large-v3",
+ "n_recordings": 288,
+ "definitions": {
+  "wer": "sum of word errors / sum of reference words over the recordings of the cell, lower is better; value, 95% bootstrap ci over recordings, n recordings",
+  "sep": "each span decoded alone; whole = both spans' errors",
+  "tog": "the whole recording decoded once; each span's stretch by word alignment of the whole transcript to the whole reference",
+  "delta": "tog - sep on the same recordings (paired)",
+  "picked_language": "recordings whose tog decode picks English or the partner language; picked_span / other_span: delta of the span in / not in the picked language; other_minus_picked: mean over recordings of the difference of the two spans' delta rates; other_span_empty: recordings whose tog transcript has no word on the other span"
+ },
+ "wer": {
+  "whole": {
+   "sep": {
+    "value": 0.16003721795766457,
+    "ci": [
+     0.13356164383561644,
+     0.18828161185734135
+    ],
+    "n": 288
+   },
+   "tog": {
+    "value": 0.2586648057687834,
+    "ci": [
+     0.22440944881889763,
+     0.29401993355481726
+    ],
+    "n": 288
+   },
+   "delta": {
+    "value": 0.09862758781111887,
+    "ci": [
+     0.07113636363636364,
+     0.1258692628650904
+    ],
+    "n": 288
+   }
+  },
+  "en": {
+   "sep": {
+    "value": 0.0506108202443281,
+    "ci": [
+     0.037058152793614595,
+     0.06524122807017543
+    ],
+    "n": 288
+   },
+   "tog": {
+    "value": 0.22454915648632925,
+    "ci": [
+     0.17566799317794202,
+     0.27510917030567683
+    ],
+    "n": 288
+   },
+   "delta": {
+    "value": 0.17393833624200117,
+    "ci": [
+     0.12486544671689989,
+     0.22606060606060607
+    ],
+    "n": 288
+   }
+  },
+  "partner": {
+   "sep": {
+    "value": 0.2329457364341085,
+    "ci": [
+     0.1906055900621118,
+     0.2784958871915394
+    ],
+    "n": 288
+   },
+   "tog": {
+    "value": 0.2813953488372093,
+    "ci": [
+     0.23452647278150635,
+     0.3300529901589705
+    ],
+    "n": 288
+   },
+   "delta": {
+    "value": 0.04844961240310078,
+    "ci": [
+     0.01748112832737386,
+     0.08035714285714286
+    ],
+    "n": 288
+   }
+  }
+ },
+ "picked_language": {
+  "picked": {
+   "en": 119,
+   "partner": 155
+  },
+  "n": 274,
+  "n_third_language": 14,
+  "third_language": {
+   "ur": 7,
+   "bn": 2,
+   "la": 2,
+   "ko": 1,
+   "ka": 1,
+   "zh": 1
+  },
+  "picked_span": {
+   "value": -0.009561060408518035,
+   "ci": [
+    -0.026959767731231855,
+    0.006383948928408573
+   ],
+   "n": 274
+  },
+  "other_span": {
+   "value": 0.22296173044925124,
+   "ci": [
+    0.167973124300112,
+    0.281767955801105
+   ],
+   "n": 274
+  },
+  "other_minus_picked": {
+   "value": 0.25078118651540715,
+   "ci": [
+    0.19523930044003032,
+    0.3093113526185661
+   ],
+   "n": 274
+  },
+  "other_span_empty": 30
+ }
+}

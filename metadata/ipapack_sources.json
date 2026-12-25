@@ -1,0 +1,74 @@
+{
+ "revisions": {
+  "anyspeech/ipapack_plus_train_1": "2f4046ecf4c4f5896bf71cf23c80c6754be73331",
+  "anyspeech/ipapack_plus_train_2": "8247105605ea276b696134d8ff5ddc2802df80ea",
+  "anyspeech/ipapack_plus_train_3": "7d99b8c7286118d6e04e2df75129d4dcf1217c32",
+  "anyspeech/ipapack_plus_train_4": "e12a4fa5e3982dd3795a49a646539de29f19ddd8",
+  "anyspeech/fleurs_ipa": "9347c25d8e7666441c4f0261a576748a9ea9944d"
+ },
+ "files": {
+  "anyspeech/fleurs_ipa": [
+   "de_de-test.tar",
+   "el_gr-test.tar",
+   "en_us-test.tar",
+   "es_419-test.tar",
+   "hi_in-test.tar",
+   "hu_hu-test.tar",
+   "it_it-test.tar",
+   "ka_ge-test.tar",
+   "ko_kr-test.tar",
+   "pl_pl-test.tar",
+   "th_th-test.tar",
+   "tr_tr-test.tar",
+   "vi_vn-test.tar",
+   "zu_za-test.tar"
+  ],
+  "anyspeech/ipapack_plus_train_1": [
+   "recording.000002.tar",
+   "recording.000006.tar",
+   "recording.000008.tar",
+   "recording.000027.tar",
+   "recording.000034.tar",
+   "recording.000035.tar",
+   "recording.000040.tar",
+   "recording.000041.tar",
+   "recording.000048.tar",
+   "recording.000064.tar",
+   "recording.000071.tar",
+   "recording.000074.tar",
+   "recording.000075.tar",
+   "recording.000081.tar",
+   "recording.000083.tar",
+   "recording.000084.tar",
+   "recording.000096.tar",
+   "recording.000097.tar",
+   "recording.000098.tar"
+  ],
+  "anyspeech/ipapack_plus_train_2": [
+   "recording.000134.tar",
+   "recording.000147.tar",
+   "recording.000166.tar",
+   "recording.000180.tar",
+   "recording.000184.tar",
+   "recording.000192.tar"
+  ],
+  "anyspeech/ipapack_plus_train_3": [
+   "recording.000214.tar",
+   "recording.000219.tar",
+   "recording.000224.tar",
+   "recording.000284.tar",
+   "recording.000308.tar"
+  ],
+  "anyspeech/ipapack_plus_train_4": [
+   "recording.000377.tar",
+   "recording.000378.tar",
+   "recording.000381.tar",
+   "recording.000385.tar",
+   "recording.000395.tar",
+   "recording.000396.tar",
+   "recording.000400.tar",
+   "recording.000402.tar",
+   "recording.000411.tar"
+  ]
+ }
+}
