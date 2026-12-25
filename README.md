@@ -38,13 +38,14 @@ the whole input, linearly readable from a low-dimensional subspace of the encode
 interference. **Windowed language estimation (WLE)** replaces that subspace at each position with the
 estimate from a short window around it, and removes much of the interference on code-switched input.
 
-> **WLE works for the languages its basis was fitted on.** The released bases cover 16: English,
-> French, German, Greek, Hindi, Hungarian, Italian, Georgian, Kinyarwanda, Korean, Polish, Spanish,
-> Thai, Turkish, Vietnamese and Zulu. For speech in other languages, fit a new basis that includes
-> them: see [Other languages](#other-languages).
+> **WLE works best on the languages its basis covers.** The *basis* is a small set of language
+> directions in the encoder, estimated from speech in known languages. The released ones cover 16:
+> English, French, German, Greek, Hindi, Hungarian, Italian, Georgian, Kinyarwanda, Korean, Polish,
+> Spanish, Thai, Turkish, Vietnamese and Zulu. For speech in other languages, fit a new basis that
+> includes them: see [Other languages](#other-languages).
 
-The repository covers POWSM and PhoneticXeus, with Whisper large-v3's encoder as a further
-instrument. The feature-conditioned TTS model of the paper is an optional module in [`tts/`](tts/).
+The repository covers POWSM and PhoneticXeus. The paper's analysis of Whisper large-v3 is also
+included. The paper's feature-conditioned TTS model is an optional module in [`tts/`](tts/).
 
 ## Quickstart: WLE on a code-switched clip
 
@@ -91,34 +92,29 @@ with wle.WLE(xeus, model, bases) as w:  # 2 s windows
     print(" ".join(w.transcribe(wav, sr)))
 ```
 
-`phonint.recall.score_span(gold, hyp, unshared, partner_inventory)` scores one span of any
-language pair, and `phonint.recall.unshared_sets` derives the unshared phonemes of a pair from
-reference counts.
-
 ## Results
 
-Recall of the unshared phonemes, those only one of the two languages has (red), falls sharply when a
-model processes both languages together (●, TOG) instead of each span separately (○, SEP; on Spliced
-FLEURS, each half beside another in the same language). The remaining phonemes (grey) fall much less.
+Models lose many of the *unshared* phonemes, those only one of the two languages has (red), when they
+process both languages together (●, TOG) instead of separately (○, SEP). The remaining phonemes (grey)
+fall much less. On Spliced FLEURS, SEP places each half beside another in the same language, so both
+conditions have two joined halves.
 
 <p align="center">
   <img src="assets/interference.png" width="85%" alt="Recall of the worse span, separately and together, for unshared and shared phonemes, in the TTS, PhoneticXeus and POWSM, on SwitchLingua and Spliced FLEURS. Unshared phonemes lose 0.19 to 0.51; shared phonemes lose 0.02 to 0.17.">
 </p>
 
-WLE reduces this interference Δ, the drop in recall of the unshared phonemes (lower is better). The
-same edit through a random subspace barely changes it:
+WLE reduces this interference Δ, the drop in recall of the unshared phonemes (lower is better):
 
 | Δ | SwitchLingua, PhoneticXeus | SwitchLingua, POWSM | Spliced FLEURS, PhoneticXeus | Spliced FLEURS, POWSM |
 |---|---|---|---|---|
-| no repair | .507 | .448 | .186 | .459 |
-| random subspace | .494 | .451 | .178 | .440 |
-| **WLE** | **.214** | **.288** | **.047** | **.234** |
+| without WLE | .507 | .448 | .186 | .459 |
+| **with WLE** | **.214** | **.288** | **.047** | **.234** |
 
 ## Other languages
 
 WLE works best when its basis was fitted on the languages in the recording. In the paper's tests, a
 7-language basis that included both of them worked nearly as well as the full 16, while leaving both
-out lost most of the benefit (`tab:langset`).
+out lost most of the benefit.
 
 To cover other languages, fit a new basis on monolingual recordings labelled by language. You need no
 transcripts and no training of the recognizer. Include the languages you need plus several others for
