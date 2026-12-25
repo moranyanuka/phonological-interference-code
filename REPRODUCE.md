@@ -12,6 +12,9 @@ In output keys, `marked` names the unshared phonemes and `unmarked` the shared o
 seeded interval, by rerunning the CPU stage from the stored decodes or activations. GPU stages were
 checked on subsets against the stored decodes (see the end of this file).
 
+Models are pinned to fixed Hugging Face revisions (`phonint/models/`). `requirements/core.lock`
+records the exact environment the outputs were verified in (Python 3.12, CUDA 12.4).
+
 ## 1. Interference
 
 | paper | script | output → key | check |

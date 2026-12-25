@@ -19,7 +19,7 @@
   <a href="#quickstart-wle-on-a-code-switched-clip">Quickstart</a> ·
   <a href="#results">Results</a> ·
   <a href="#other-languages">Other languages</a> ·
-  <a href="#what-this-reproduces">Reproducing the paper</a> ·
+  <a href="#reproducing-the-paper">Reproducing the paper</a> ·
   <a href="#data">Data</a> ·
   <a href="tts/README.md">TTS</a> ·
   <a href="#citation">Citation</a>
@@ -116,21 +116,17 @@ same edit through a random subspace barely changes it:
 
 ## Other languages
 
-WLE edits only the directions that separate the languages its basis was fitted on, so the basis
-should include every language in the recording. In the paper's test on SwitchLingua (`tab:langset`),
-as a share of the 2 s sliding window's reduction in interference:
+WLE works best when its basis was fitted on the languages in the recording. In the paper's tests, a
+7-language basis that included both of them worked nearly as well as the full 16, while leaving both
+out lost most of the benefit (`tab:langset`).
 
-| basis | PhoneticXeus | POWSM |
-|---|---|---|
-| all 16 languages (released) | .96 | .54 |
-| 7 languages, including both in the recording | .88 | .52 |
-| 15 languages, one of the two missing | .83–.94 | .43–.53 |
-| 14 languages, both missing | .24–.34 | .00–.05 |
-| 9 languages, none of them in the test set | .03 | −.04 |
+To cover other languages, fit a new basis on monolingual recordings labelled by language. You need no
+transcripts and no training of the recognizer. Include the languages you need plus several others for
+contrast (the smallest basis we tested has seven), and check the result on held-out code-switched
+speech.
 
-A new basis needs only monolingual recordings labelled by language, with no transcripts and no
-training of the recognizer. Fit it on all its languages together: the ones you need, plus others for
-contrast (the smallest basis tested has seven).
+<details>
+<summary>Code: fit a basis on your own recordings</summary>
 
 ```python
 import numpy as np
@@ -159,39 +155,27 @@ for lang, files in clips.items():
 for b in blocks:
     fit = subspace.fit_whitened(np.concatenate(states[b]), labels, list(clips))
     subspace.save(subspace.basis_path("xeus", b, root="my_basis"), fit)
+# k is at most the number of languages minus one
 bases = subspace.load_blocks("xeus", k=len(clips) - 1, root="my_basis")
 ```
 
-Pass `bases` to `wle.WLE` as above. The rank `k` is at most the number of languages minus one. The
-released bases use 1,000 recordings and 10,000 frames per language, balanced across languages, with
-frames placed by aligning the reference transcript
-([`experiments/3_subspace/01_fit_bases.py`](experiments/3_subspace/01_fit_bases.py)). Check a new
-basis on held-out code-switched speech before relying on it.
+Pass `bases` to `wle.WLE` as in the quickstart.
 
-## What this reproduces
+</details>
 
-| paper | directory |
-|---|---|
-| Interference on SwitchLingua and Spliced FLEURS (`fig:bleed`, `tab:bleeding-detail`, `tab:threecond`, `tab:unsharedfull`); the language-tag oracle (`tab:powsmtag`); the same-phoneme control (`tab:samephoneme`); substitution distance (`tab:subdistance`) | [`experiments/1_interference`](experiments/1_interference) |
-| The language probe by layer (`fig:probe`) and its readout alone and in context (`fig:probedelta`), for POWSM, PhoneticXeus and Whisper | [`experiments/2_probe`](experiments/2_probe) |
-| The language subspace, steering and its controls (`fig:steer`, `tab:steering-detail`, `fig:sweeps`); Whisper steering and WER (`tab:whisper-steer`, `tab:whisper-wer`) | [`experiments/3_subspace`](experiments/3_subspace) |
-| WLE, the sliding window, the random subspace and the known-language oracle (`tab:repair`, `tab:repair-detail`, `tab:oracle`), window width (`tab:width`), language subsets (`tab:langset`), examples (`tab:wle-examples`) | [`experiments/4_wle`](experiments/4_wle) |
-| Figures and LaTeX tables | [`figures`](figures) |
+The released bases were fitted with
+[`01_fit_bases.py`](experiments/3_subspace/01_fit_bases.py).
 
-[`REPRODUCE.md`](REPRODUCE.md) maps each reported number to the script and output key behind it.
-Each experiment directory has numbered scripts and a README; its `results/` holds the outputs the
-paper reports, so the figures draw from a fresh clone. There are two ways to rerun the rest:
+## Reproducing the paper
 
-- **From the stored model outputs, on CPU.** `python scripts/fetch_release.py --decodes` (1.6 GB)
-  downloads them, and every scoring, bootstrap, table and figure stage runs from there, for example:
+[`REPRODUCE.md`](REPRODUCE.md) maps each figure, table and number in the paper to its script and
+output. The outputs ship with the repository, so the figures draw from a fresh clone. To rerun the
+rest:
 
-  ```bash
-  python figures/fig_bleed.py
-  python experiments/1_interference/03_score_switchlingua.py --model xeus
-  python experiments/4_wle/06_tables.py
-  ```
-
-- **From the audio, on a GPU.** Fetch the [data](#data), then run each directory's scripts in order.
+- **On CPU, from the stored model outputs:** `python scripts/fetch_release.py --decodes` (1.6 GB),
+  then the scoring and table scripts.
+- **On a GPU, from the audio:** fetch the [data](#data), then run the numbered scripts in each
+  directory of [`experiments/`](experiments) in order.
 
 ## Data
 
@@ -201,30 +185,6 @@ paper reports, so the figures draw from a fresh clone. There are two ways to rer
 | Spliced FLEURS, 300 clips in 30 ordered pairs of six languages | `python scripts/build_spliced_fleurs.py` (from `google/fleurs`, about 2 min) or `fetch_release.py --spliced-fleurs` | CC-BY-4.0 |
 | IPAPack++ subset, 21,800 utterances in 16 languages (probe, subspace, steering) | `python scripts/fetch_ipapack.py` (about 116 GB of source archives, of which the listed utterances are kept) | CC-BY-4.0 |
 | Language subspaces and probes | `python scripts/fetch_release.py` | CC-BY-4.0 |
-
-## Layout
-
-```
-phonint/          library: models (POWSM, PhoneticXeus, Whisper), recall and interference,
-                  probe, subspace, edit hooks, WLE, data loaders, bootstrap
-scripts/          fetch and build the data
-experiments/      one directory per paper section
-figures/          figure and table scripts
-assets/           images of this page
-metadata/         item lists, references, cut tables, manifests
-examples/         quickstart
-tests/            unit and hygiene tests (pytest)
-tts/              optional TTS module, own environment
-```
-
-Models are pinned to fixed Hugging Face revisions (`phonint/models/`). `requirements/core.lock`
-records the exact environment the outputs were verified in (Python 3.12, CUDA 12.4).
-
-## TTS (optional)
-
-The paper also measures interference in a CosyVoice3 model conditioned on PanPhon features of IPA.
-[`tts/`](tts/README.md) holds its inference code, with its own environment; the core library never
-imports it. The TTS rows of the mixed figures and tables are read from its tracked results.
 
 ## Citation
 
